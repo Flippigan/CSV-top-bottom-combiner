@@ -58,10 +58,8 @@ def process_files(file_paths):
                             pass
                     return
 
-            # Rename value columns to include source info, except UPN
-            # This prevents collisions and identifies data source
-            rename_map = {c: f"{c}{suffix}" for c in df.columns if c != 'UPN'}
-            df.rename(columns=rename_map, inplace=True)
+            # No longer renaming columns with suffixes.
+            # We want them to stack vertically, so headers must match.
             
             dfs.append(df)
             
@@ -79,13 +77,13 @@ def process_files(file_paths):
     if not dfs:
         return
 
-    # Merge Logic
-    # Start with the first DF
-    final_df = dfs[0]
+    # Merge Logic -> Stack (Concatenate) Logic
+    # Concatenate all dataframes vertically
+    final_df = pd.concat(dfs, ignore_index=True)
     
-    for i in range(1, len(dfs)):
-        # Outer merge on UPN to keep all data
-        final_df = pd.merge(final_df, dfs[i], on='UPN', how='outer')
+    # Sort by UPN so identical points are near each other
+    if 'UPN' in final_df.columns:
+        final_df.sort_values(by='UPN', inplace=True)
 
     # Output
     # Create output path. Defaults to directory of first file.
