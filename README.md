@@ -1,11 +1,12 @@
 # CSV Combine Tool
 
-This tool combines (joins) multiple survey CSV files based on a unique 'UPN' identifier. It is designed to merge "Top" and "Bottom" survey data into a single row for analysis.
+This tool combines multiple survey CSV files by stacking them vertically (Concatenation) and sorting them by `UPN`.
+This ensures that data for the same `UPN` from different files (e.g., Top and Bottom) appear next to each other.
 
 ## Features
 -   Accepts up to 6 CSV files.
--   Outer joins data on the `UPN` column.
--   Automatically suffixes columns with the source filename to avoid collisions.
+-   Stacks files vertically (concatenation).
+-   Sorts the result by `UPN`.
 -   Outputs a single `Combined_Result.csv`.
 
 ## How to Download the Windows Executable (.exe)
@@ -13,7 +14,7 @@ This tool combines (joins) multiple survey CSV files based on a unique 'UPN' ide
 This project uses **GitHub Actions** to automatically build the Windows `.exe` file whenever code is pushed.
 
 1.  Go to the **Actions** tab in this GitHub repository.
-2.  Click on the most recent workflow run (usually named "Build Windows Exe" or matching your commit message).
+2.  Click on the most recent workflow run.
 3.  Scroll down to the **Artifacts** section.
 4.  Click on **CombineTool-Windows** to download a zip file containing `CombineTool.exe`.
 
